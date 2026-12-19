@@ -76,3 +76,11 @@ Rules for a layout file:
 1. **It stands alone.** It imports only D3 modules and `shapes.ts`, so the two files are copied without changes. The chart (`hierarchyMap.ts`) imports it, so the demo and its tests cover the same code.
 2. **It never measures the page.** The host passes a `measure(text, fontSize, kind)` function: an estimate in the demo, or widths from the font's own metrics in a site.
 3. **The copy is not edited.** When the layout changes here, copy the file again. Changes the site needs go into this repo first.
+
+The first documented reuse is [collasenglish.xyz](https://github.com/JoseHerminioCollas/collasenglish.xyz). In its
+[grammar map integration](https://github.com/JoseHerminioCollas/collasenglish.xyz/commit/2badc54f170d939890af70e4c2f6583db8c3ef01), `app/_lib/sectionTree.ts` builds a
+`TreeNode` from the grammar content, and `app/_lib/` contains copies of
+`hierarchyLayout.ts` and `shapes.ts`. `mapLayout.ts` estimates label widths from
+Geist's character widths, and the React server component `SectionMapView` draws
+the SVG at build time. The [committed HTML export for `/en/grammar/map/`](https://github.com/JoseHerminioCollas/collasenglish.xyz/blob/2ca6728f714a08ff02881ecfba5f659cc774b531/docs/en/grammar/map/index.html)
+contains that SVG.
